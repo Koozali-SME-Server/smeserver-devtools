@@ -1,0 +1,40 @@
+[e-smith-devtools]
+enabled=1
+mirrorlist=http://mirrorlist.contribs.org/mirrorlist/smeos-10
+name=SME Server - os e-smith-devtools
+gpgcheck=1
+enablegroups=1
+includepkgs=e-smith-devtools
+
+[e-smith-devtools-updates]
+enabled=1
+mirrorlist=http://mirrorlist.contribs.org/mirrorlist/smeupdates-10
+name=SME Server - updates e-smith-devtools
+gpgcheck=1
+enablegroups=1
+includepkgs=e-smith-devtools
+
+[e-smith-devtools-test]
+enabled=0
+mirrorlist=http://mirrorlist.contribs.org/mirrorlist/smetest-10
+name=SME Server - test e-smith-devtools
+gpgcheck=1
+enablegroups=0
+includepkgs=e-smith-devtools
+
+[e-smith-devtools-dev]
+enabled=0
+mirrorlist=http://mirrorlist.contribs.org/mirrorlist/smedev-10
+name=SME Server - dev e-smith-devtools
+gpgcheck=1
+enablegroups=0
+includepkgs=e-smith-devtools
+
+[e-smith-devtools-updates-testing]
+enabled=0
+mirrorlist=http://mirrorlist.contribs.org/mirrorlist/smeupdates-testing-10
+name=SME Server - updates-testing e-smith-devtools
+gpgcheck=1
+enablegroups=0
+includepkgs=e-smith-devtools
+
