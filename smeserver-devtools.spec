@@ -1,10 +1,10 @@
 # $Id: e-smith-devtools.spec,v 1.15 2022/07/30 04:30:09 jpp Exp $
 
-Summary: e-smith tools for building RPMs
-%define name e-smith-devtools
+Summary: smeserver tools for building RPMs
+%define name smeserver-devtools
 Name: %{name}
 %define version 2.6.0
-%define release 15
+%define release 16
 Version: %{version}
 Release: %{release}%{?dist}
 License: GPL
@@ -17,6 +17,9 @@ Requires: perl, perl(Test::Inline) >= 0.12, perl(XML::Parser)
 AutoReqProv: no
 
 %changelog
+* Mon Mar 11 2024 rename-e-smith-pkg.sh by Trevor Batley <trevor@batley.id.au> 2.6.0-16.sme
+- Rename to smeserver-devtools [SME: 12359]
+
 * Wed Jul 12 2023 cvs2git.sh aka Brian Read <brianr@koozali.org> 2.6.0-15.sme
 - Roll up patches and move to git repo [SME: 12338]
 
@@ -433,8 +436,9 @@ AutoReqProv: no
 * Thu Aug 24 2000 Charlie Brady <charlieb@e-smith.net>
 - initial release
 
+Provides: e-smith-devtools
 %description
-Tools for use in building RPMs for the e-smith serverand gateway.
+Tools for use in building RPMs for the smeserver serverand gateway.
 
 Use "genfilelist" to create a filelist file with correct ownerships and
 permissions.

@@ -1,6 +1,6 @@
-# Makefile for source rpm: e-smith-devtools
+# Makefile for source rpm: smeserver-devtools
 # $Id: Makefile,v 1.1 2016/02/04 22:54:13 vip-ire Exp $
-NAME := e-smith-devtools
+NAME := smeserver-devtools
 SPECFILE = $(firstword $(wildcard *.spec))
 
 define find-makefile-common
