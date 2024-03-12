@@ -4,13 +4,14 @@ Summary: smeserver tools for building RPMs
 %define name smeserver-devtools
 Name: %{name}
 %define version 2.6.0
-%define release 17
+%define release 18
 Version: %{version}
 Release: %{release}%{?dist}
 License: GPL
 Group: Networking/Daemons
 Source: %{name}-%{version}.tar.xz
 
+Provides: e-smith-devtools
 BuildRoot: /var/tmp/%{name}-%{version}-%{release}-buildroot
 BuildArchitectures: noarch
 Requires: perl, perl(Test::Inline) >= 0.12, perl(XML::Parser)
@@ -18,8 +19,9 @@ Requires: perl(Pod::Tests)
 AutoReqProv: no
 
 %changelog
-* Mon Mar 11 2024 Jean-Philippe Pialasse <tests@pialasse.com> 2.6.0-17.sme
+* Mon Mar 11 2024 Jean-Philippe Pialasse <tests@pialasse.com> 2.6.0-18.sme
 - fix missing deps for perl(Pod::Tests) [SME: 12501]
+- add Provides: e-smith-devtools
 
 * Mon Mar 11 2024 rename-e-smith-pkg.sh by Trevor Batley <trevor@batley.id.au> 2.6.0-16.sme
 - Rename to smeserver-devtools [SME: 12359]
@@ -440,7 +442,6 @@ AutoReqProv: no
 * Thu Aug 24 2000 Charlie Brady <charlieb@e-smith.net>
 - initial release
 
-Provides: e-smith-devtools
 %description
 Tools for use in building RPMs for the smeserver serverand gateway.
 
