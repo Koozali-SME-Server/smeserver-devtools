@@ -4,7 +4,7 @@ Summary: smeserver tools for building RPMs
 %define name smeserver-devtools
 Name: %{name}
 %define version 2.6.0
-%define release 19
+%define release 20
 Version: %{version}
 Release: %{release}%{?dist}
 License: GPL
@@ -19,6 +19,9 @@ Requires: perl(Pod::Tests)
 AutoReqProv: no
 
 %changelog
+* Fri Mar 15 2024 Jean-Philippe Pialasse <jpp@koozali.org> 2.6.0-20.sme
+- fix [SME: ]
+
 * Tue Mar 12 2024 Jean-Philippe Pialasse <tests@pialasse.com> 2.6.0-19.sme
 - add Provides: e-smith-devtools
 
