@@ -20,7 +20,9 @@ AutoReqProv: no
 
 %changelog
 * Fri Mar 15 2024 Jean-Philippe Pialasse <jpp@koozali.org> 2.6.0-20.sme
-- fix [SME: ]
+- do not add python compiled files by default, option to add them [SME: 11380]
+  ignore .py files in /etc/e-smith/templates
+  also added better usage output
 
 * Tue Mar 12 2024 Jean-Philippe Pialasse <tests@pialasse.com> 2.6.0-19.sme
 - add Provides: e-smith-devtools
@@ -263,7 +265,7 @@ AutoReqProv: no
 - Added validate-lexicon which exits non-zero if the lexicon
   doesn't parse properly [gordonr 3155]
 
-* Sat Apr 05 2002 Gordon Rowell <gordonr@e-smith.com>
+* Fri Apr 05 2002 Gordon Rowell <gordonr@e-smith.com>
 - [1.7.1-01]
 - New development stream. Added /sbin/e-smith/quicktest [gordonr]
 
