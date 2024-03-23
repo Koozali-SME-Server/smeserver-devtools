@@ -3,8 +3,8 @@
 Summary: smeserver tools for building RPMs
 %define name smeserver-devtools
 Name: %{name}
-%define version 2.6.0
-%define release 20
+%define version 11.0.0
+%define release 1
 Version: %{version}
 Release: %{release}%{?dist}
 License: GPL
@@ -19,6 +19,9 @@ Requires: perl(Pod::Tests)
 AutoReqProv: no
 
 %changelog
+* Sat Mar 23 2024 Brian Read <brianr@koozali.org>11.0.0-1.sme
+- Update Release and Version to base version and 1st release for SME11 [SME: 12518]
+
 * Fri Mar 15 2024 Jean-Philippe Pialasse <jpp@koozali.org> 2.6.0-20.sme
 - do not add python compiled files by default, option to add them [SME: 11380]
   ignore .py files in /etc/e-smith/templates
