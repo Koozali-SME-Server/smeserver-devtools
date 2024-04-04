@@ -4,7 +4,7 @@ Summary: smeserver tools for building RPMs
 %define name smeserver-devtools
 Name: %{name}
 %define version 11.0.0
-%define release 1
+%define release 2
 Version: %{version}
 Release: %{release}%{?dist}
 License: GPL
@@ -19,6 +19,9 @@ Requires: perl(Pod::Tests)
 AutoReqProv: no
 
 %changelog
+* Thu Apr 04 2024 Brian Read <brianr@koozali.org> 11.0.0-2.sme
+- Set license file to GPL2.0  [SME: 12577]
+
 * Sat Mar 23 2024 Brian Read <brianr@koozali.org>11.0.0-1.sme
 - Update Release and Version to base version and 1st release for SME11 [SME: 12518]
 
