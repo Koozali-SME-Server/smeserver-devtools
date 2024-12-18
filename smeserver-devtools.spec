@@ -4,7 +4,7 @@ Summary: smeserver tools for building RPMs
 %define name smeserver-devtools
 Name: %{name}
 %define version 11.0.0
-%define release 2
+%define release 3
 Version: %{version}
 Release: %{release}%{?dist}
 License: GPL
@@ -19,6 +19,9 @@ Requires: perl(Pod::Tests)
 AutoReqProv: no
 
 %changelog
+* Wed Dec 18 2024 Jean-Philippe Pialasse <jpp@koozali.org> 11.0.0-3.sme
+- remove yum repo file [SME: 12830]
+
 * Thu Apr 04 2024 Brian Read <brianr@koozali.org> 11.0.0-2.sme
 - Set license file to GPL2.0  [SME: 12577]
 
@@ -481,7 +484,6 @@ cp generate-lexicons $RPM_BUILD_ROOT/sbin/e-smith
 cp update-po $RPM_BUILD_ROOT/sbin/e-smith
 cp CreateLinks.pm $RPM_BUILD_ROOT/usr/share/perl5/vendor_perl/esmith/Build
 cp Backup.pm $RPM_BUILD_ROOT/usr/share/perl5/vendor_perl/esmith/Build
-cp e-smith-devtools.repo $RPM_BUILD_ROOT/etc/yum.repos.d/
 
 
 %clean
@@ -501,6 +503,5 @@ rm -rf $RPM_BUILD_ROOT
 %attr(0755,root,root) /sbin/e-smith/update-po
 %attr(0644,root,root) /usr/share/perl5/vendor_perl/esmith/Build/CreateLinks.pm
 %attr(0644,root,root) /usr/share/perl5/vendor_perl/esmith/Build/Backup.pm
-%attr(0755,root,root) /etc/yum.repos.d/e-smith-devtools.repo
 %attr(0755,root,root) /etc/e-smith/events/%{name}-update
 %doc COPYING
