@@ -4,7 +4,7 @@ Summary: smeserver tools for building RPMs
 %define name smeserver-devtools
 Name: %{name}
 %define version 11.0.0
-%define release 3
+%define release 4
 Version: %{version}
 Release: %{release}%{?dist}
 License: GPL
@@ -19,6 +19,9 @@ Requires: perl(Pod::Tests)
 AutoReqProv: no
 
 %changelog
+* Fri Feb 20 2026 Jean-Philippe Pialasse <jpp@koozali.org> 11.0.0-4.sme
+- list man3 files correctly [SME: 13440]
+
 * Wed Dec 18 2024 Jean-Philippe Pialasse <jpp@koozali.org> 11.0.0-3.sme
 - remove yum repo file [SME: 12830]
 

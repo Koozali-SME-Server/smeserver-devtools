@@ -2,17 +2,17 @@
 
 #----------------------------------------------------------------------
 # copyright (C) 1999-2003 Mitel Networks Corporation
-# 
+#
 # This program is free software; you can redistribute it and/or modify
 # it under the terms of the GNU General Public License as published by
 # the Free Software Foundation; either version 2 of the License, or
 # (at your option) any later version.
-# 		
+#
 # This program is distributed in the hope that it will be useful,
 # but WITHOUT ANY WARRANTY; without even the implied warranty of
 # MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 # GNU General Public License for more details.
-# 		
+#
 # You should have received a copy of the GNU General Public License
 # along with this program; if not, write to the Free Software
 # Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307  USA
@@ -29,12 +29,12 @@ sub process;
 sub usage
 {
     die "usage: genfilelist [-p] [--ignoredir dir] [--dir dir spec] [--file file spec] root\n"
-	."    -p              : add python compiled binaries at brp bytecompile\n"
-	."    --ignoredir dir : ignore dir as already owned by another rpm\n"
-	."    --dir dir spec  : add dir with spec, e.g.  /var/log/yum 'attr(2750,root,root)'\n"
-	."    --file file spec: add file with spec, e.g. '/sbin/e-smith/yum' 'attr(0755,root,root)'\n"
-	."    root            : is usually \$RPM_BUILD_ROOT\n"
-	."    known paths will have usual attributes applied (e.g. /etc/e-smith/events/actions/*)\n";
+        ."    -p              : add python compiled binaries at brp bytecompile\n"
+        ."    --ignoredir dir : ignore dir as already owned by another rpm\n"
+        ."    --dir dir spec  : add dir with spec, e.g.  /var/log/yum 'attr(2750,root,root)'\n"
+        ."    --file file spec: add file with spec, e.g. '/sbin/e-smith/yum' 'attr(0755,root,root)'\n"
+        ."    root            : is usually \$RPM_BUILD_ROOT\n"
+        ."    known paths will have usual attributes applied (e.g. /etc/e-smith/events/actions/*)\n";
 }
 
 my @ignoredirs = ('', qw(
@@ -147,7 +147,7 @@ my @ignoredirs = ('', qw(
 '/home/httpd/horde-phplib/local.inc' => "%attr(0640,root,www)",
 '/home/netlogon/netlogon.bat' => "%config(noreplace) %attr(0755,admin,admin)",
 '/home/e-smith/files/samba/netlogon/netlogon.bat' =>
-		    "%config(noreplace) %attr(0755,admin,admin)",
+                    "%config(noreplace) %attr(0755,admin,admin)",
 '/etc/e-smith/events/actions/create-machine-account' => "%attr(0554,root,root)",
 '/etc/e-smith/events/actions/' => "%attr(0554,root,root)",
 '/var/spool/fax/faxrunqd/run' => "%attr(0755,root,root)",
@@ -171,8 +171,8 @@ while (my $arg = shift)
         my $dir = shift;
         my $spec = shift;
         usage() unless (defined $dir && defined $spec);
-	die "Can't override permissions already specified\n"
-	    if exists $::dirperms{$dir};
+        die "Can't override permissions already specified\n"
+            if exists $::dirperms{$dir};
         $::dirperms{$dir} = '%' . $spec;
     }
     elsif ($arg eq "--file")
@@ -180,17 +180,17 @@ while (my $arg = shift)
         my $file = shift;
         my $spec = shift;
         usage() unless (defined $file && defined $spec);
-	die "Can't override permissions already specified\n"
-	    if exists $::fileperms{$file};
+        die "Can't override permissions already specified\n"
+            if exists $::fileperms{$file};
         $::fileperms{$file} = '%' . $spec;
     }
     elsif ($arg eq "-p")
     {
-	$brppython = 1;	
+        $brppython = 1;
     }
     else
     {
-	$startdirectory = $arg;
+        $startdirectory = $arg;
     }
 }
 
@@ -215,40 +215,43 @@ sub process
 
     if (-l)
     {
-	# Don't add attributes for symlinks
-	warn ("Invalid directory permissions for symlink: $path\n")
-	    if (-d and defined $::dirperms{$path});
-	warn ("Invalid file permissions for symlink: $path\n")
-	    if (-f and defined $::fileperms{$path});
-	print "\"$path\"\n";
+        # Don't add attributes for symlinks
+        warn ("Invalid directory permissions for symlink: $path\n")
+            if (-d and defined $::dirperms{$path});
+        warn ("Invalid file permissions for symlink: $path\n")
+            if (-f and defined $::fileperms{$path});
+        print "\"$path\"\n";
     }
     elsif (-d)
     {
-	return if (defined $::ignoredirs{$path});
+        return if (defined $::ignoredirs{$path});
 
-	# Directories get marked as such
-	print "%dir ";
+        # Directories get marked as such
+        print "%dir ";
 
-	#  .. and some of them get special permissions and ownership
-	print defined $::dirperms{$path} ?
-		"$::dirperms{$path} " :
-	# and others just get the default
-		"%attr(0755,root,root) ";
-	print "$path\n";
+        #  .. and some of them get special permissions and ownership
+        print defined $::dirperms{$path} ?
+                "$::dirperms{$path} " :
+        # and others just get the default
+                "%attr(0755,root,root) ";
+        print "$path\n";
     }
     elsif (-f)
     {
-	# Ignore .orig files created in prep section
-	return if $path =~ m{\.orig$};
+        # Ignore .orig files created in prep section
+        return if $path =~ m{\.orig$};
+
+        # 3pm will get compresed
+        $path =~  s/.3pm$/.3pm.gz/;
 
         my (@paths) = ($path);
-	# add compiled python path (ie by brp bytecompile), if desired, and if outside of /etc/e-smith/templates
-	if ( ($brppython) and ( not $path =~ m{^/etc/e-smith/templates} ))
-	{
-        	# Add compiled python files
-        	push @paths, "${path}c" if $path =~ m{\.py$};
-        	push @paths, "${path}o" if $path =~ m{\.py$};
-	}
+        # add compiled python path (ie by brp bytecompile), if desired, and if outside of /etc/e-smith/templates
+        if ( ($brppython) and ( not $path =~ m{^/etc/e-smith/templates} ))
+        {
+                # Add compiled python files
+                push @paths, "${path}c" if $path =~ m{\.py$};
+                push @paths, "${path}o" if $path =~ m{\.py$};
+        }
 
         foreach $path (@paths) {
             # Some files get special permissions and ownership
@@ -269,6 +272,6 @@ sub process
     }
     else
     {
-	print "\"$path\"\n";
+        print "\"$path\"\n";
     }
 }
