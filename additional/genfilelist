@@ -234,7 +234,7 @@ sub process
                 "$::dirperms{$path} " :
         # and others just get the default
                 "%attr(0755,root,root) ";
-        print "$path\n";
+        print "\"$path\"\n";
     }
     elsif (-f)
     {
