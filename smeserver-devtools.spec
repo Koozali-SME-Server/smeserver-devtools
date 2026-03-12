@@ -15,10 +15,12 @@ Provides: e-smith-devtools
 BuildRoot: /var/tmp/%{name}-%{version}-%{release}-buildroot
 BuildArchitectures: noarch
 Requires: perl, perl(Test::Inline) >= 0.12, perl(XML::Parser)
-Requires: perl(Pod::Tests)
 AutoReqProv: no
 
 %changelog
+* Thu Mar 12 2026 Trevor Batley <trevorb@koozali.org> 11.0.0-6.sme
+- remove deprecated perl(Pod::Tests) and replace with Test::Inline [SME: 13463]
+
 * Tue Feb 24 2026 Jean-Philippe Pialasse <jpp@koozali.org> 11.0.0-5.sme
 - fix space in folder name [SME: 13447]
 

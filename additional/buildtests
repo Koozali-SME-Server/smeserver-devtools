@@ -66,7 +66,7 @@ sub buildtests {
     my $testfile = "$outputdir/embedded-$testname.t";
 
     #print "ORIG: $origfile\nTEST: $testfile\n";
-    system("pod2test", $origfile, $testfile);
+    system("inline2test", $origfile, $testfile);
 }
 
 
