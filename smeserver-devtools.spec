@@ -4,7 +4,7 @@ Summary: smeserver tools for building RPMs
 %define name smeserver-devtools
 Name: %{name}
 %define version 11.0.0
-%define release 5
+%define release 6
 Version: %{version}
 Release: %{release}%{?dist}
 License: GPL
